@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>A Special Surprise...</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #141e30;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Typing Section */
+.container {
+    margin-top: 120px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background-color: #ff4da6;
+    color: white;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ff1a8c;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Photo Section */
+.photo-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.blur-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(6px) brightness(60%);
+}
+
+.overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    padding: 20px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.overlay-text h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.overlay-text h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.overlay-text p {
+    font-size: 20px;
+    margin: 6px 0;
+}
+
+/* Fade Animation */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Confetti */
+#confetti {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="typing"></h1>
+    <button onclick="reveal()" id="revealBtn" class="hidden">Click to Reveal</button>
+</div>
+
+<div id="message" class="hidden">
+    <div class="photo-section">
+        <img src="yourphoto.jpg" class="blur-photo">
+
+        <div class="overlay-text">
+            <h1>🎉 CONGRATULATIONS CS SAHAB 🎓</h1>
+            <h2>HIS_NAME, You Did It!!!</h2>
+            <p>I always knew you were meant for big things ✨</p>
+            <p>All those sleepless nights finally paid off.</p>
+            <p>Your hard work, dedication & patience won.</p>
+            <p>I am beyond proud of you 💛</p>
+            <p>– From your forever supporter</p>
+        </div>
+    </div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Typing Effect
+const text = "Someone very special just achieved something BIG...";
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 60);
+    } else {
+        document.getElementById("revealBtn").classList.remove("hidden");
+    }
+}
+typeWriter();
+
+// Reveal Function
+function reveal() {
+    document.querySelector(".container").classList.add("hidden");
+    document.getElementById("message").classList.remove("hidden");
+    document.getElementById("music").play();
+    startConfetti();
+}
+
+// Confetti Animation
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+function startConfetti() {
+    for (let i = 0; i < 150; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 8 + 2,
+            speed: Math.random() * 3 + 1
+        });
+    }
+    requestAnimationFrame(updateConfetti);
+}
+
+function updateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#ffcc00";
+    pieces.forEach(p => {
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        p.y += p.speed;
+        if (p.y > canvas.height) p.y = 0;
+    });
+    requestAnimationFrame(updateConfetti);
+}
+</script>
+
+</body>
+</html>
